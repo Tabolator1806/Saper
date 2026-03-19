@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        *{
+            margin:0 auto;
+        }
+        #game{
+            display:flex;
+            flex-wrap: wrap;
+            width:560px;
+            height:560px;
+            gap:5px;
+        }
+        #game div{
+            background-color: darkolivegreen;
+        }
+    </style>
+    <title>Saper</title>
+</head>
+<body>
+    <div id="game">
+    </div>
+    <div id="options">
+        <h2>Difficulty:</h2>
+        <form id="difficulty">
+            <label><input name="difficulty" type="radio" checked value=5> Easy</label>
+            <label><input name="difficulty" type="radio" value=9> Normal</label>
+            <label><input name="difficulty" type="radio" value=11> Hard</label>
+            <button onclick="startgame(event)">Play</button>
+        </form>
+    </div>
+    <script>
+        function startgame(){
+            event.preventDefault()
+            amount = difficulty.elements.difficulty.value
+            console.log(amount)
+            game.innerHTML=""
+            for(let i = 0; i < amount; i++){
+                for(let j = 0; j < amount; j++){
+                    let tile = document.createElement("div")
+                    tile.innerText="0"
+                    tile.style.width = `${100/amount - 1}%`
+                    tile.style.height = tile.style.width
+                    game.appendChild(tile)
+                }
+            }
+        }
+    </script>
+</body>
+</html>
