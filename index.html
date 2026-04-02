@@ -6,6 +6,7 @@
     <style>
         *{
             margin:0 auto;
+            user-select:none;
         }
         #game{
             display:flex;
@@ -15,7 +16,16 @@
             gap:5px;
         }
         #game div{
-            background-color: darkolivegreen;
+          background: rgb(191,184,191);
+          border:3px solid;
+          border-color:rgb(253,246,253)rgb(55,52,55)rgb(55,52,55)rgb(253,246,253);
+          /* transition-duration: 120ms; */
+          color:black;
+        }
+        #game div.clicked{
+            background:rgb(226,219,226);
+            border-color:rgb(55,52,55)rgb(253,246,253)rgb(253,246,253)rgb(55,52,55);
+            font-weight:bold;
         }
     </style>
     <title>Saper</title>
@@ -33,19 +43,78 @@
         </form>
     </div>
     <script>
+        const gamemap = []
         function startgame(){
             event.preventDefault()
             amount = difficulty.elements.difficulty.value
             console.log(amount)
             game.innerHTML=""
+            let bombCount = amount*2
+            for(let i = 0; i < amount; i++){
+                gamemap.push([])
+                for(let j = 0; j < amount; j++){
+                    let entry=0
+                    if((Math.random(10)*10)<1 && bombCount){
+                        entry = "b"
+                        bombCount-=1
+                    }
+                    gamemap[i].push(entry)
+                }
+            }
+            console.log(gamemap)
+            showMap()
+        }
+        function showMap(){
             for(let i = 0; i < amount; i++){
                 for(let j = 0; j < amount; j++){
                     let tile = document.createElement("div")
-                    tile.innerText="0"
-                    tile.style.width = `${100/amount - 1}%`
+                    gamemap[i][j] = checkBombs(i,j)
+                    tile.style.width = `${560/amount - 8 - 5}px`
                     tile.style.height = tile.style.width
+                    tile.style.textAlign="center"
+                    tile.addEventListener("click",(()=> showTile(i,j,tile) ))
                     game.appendChild(tile)
                 }
+            }
+
+        }
+        function checkBombs(x,y){
+            if (gamemap[x][y]=="b"){
+                return "b"
+            }
+            let bombsAround = 0
+            amount = difficulty.elements.difficulty.value
+            if(x && gamemap[x-1][y]=="b"){
+                bombsAround+=1
+            }
+            if(x!=amount-1 && gamemap[x+1][y]=="b"){
+                bombsAround+=1
+            }
+            if(y && gamemap[x][y-1]=="b"){
+                bombsAround+=1
+            }
+            if(y!=amount-1 && gamemap[x][y+1]=="b"){
+                bombsAround+=1
+            }
+            if(x!=amount-1 && y && gamemap[x+1][y-1]=="b"){
+                bombsAround+=1
+            }
+            if(x!=amount-1 && y!=amount-1 && gamemap[x+1][y+1]=="b"){
+                bombsAround+=1
+            }
+            if(x && y && gamemap[x-1][y-1]=="b"){
+                bombsAround+=1
+            }
+            if(x && y!=amount-1 && gamemap[x-1][y+1]=="b"){
+                bombsAround+=1
+            }
+            return bombsAround
+        }
+        function showTile(x,y,tile){
+            tile.innerText=gamemap[x][y]
+            tile.classList.add("clicked")
+            if(gamemap[x][y]=="b"){
+                alert("koniec")
             }
         }
     </script>
